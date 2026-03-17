@@ -1,0 +1,4 @@
+interface:
+  display_name: "Django ORM to SQLAlchemy 2.0"
+  short_description: "Map Django ORM thinking into SQLAlchemy 2"
+  default_prompt: "Use $django-sqlalchemy-2-atlas to explain the target-side pattern, mindset shift, and official references for this task."
