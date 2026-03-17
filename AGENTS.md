@@ -1,46 +1,37 @@
-# Django ORM to SQLAlchemy 2.0 Codex and Agent Guide
+# Django ORM to SQLAlchemy 2.0 Atlas Codex and Agent Guide
 
-Use this repository when a task involves:
-
-- rewriting Django data access into SQLAlchemy 2.0 style queries
-- teaching teams how sessions change transaction thinking
-- mapping relationship loading strategies and query composition
-- planning an Alembic migration workflow after leaving Django migrations
+Use this repository when you need a higher-signal explanation, migration pattern, or review aid for this topic.
 
 ## Preferred workflow
 
-1. Identify the source habit, framework concept, or failure mode first.
-2. Translate the mental model before jumping to code.
-3. Use the local skill references instead of inventing mappings from memory.
-4. Prefer native target-platform patterns over transliteration.
-5. Add official links when the user wants citations or deeper study.
+1. Read `docs/decision-guide.md` when the user needs a migration path, tradeoff call, or phased plan.
+2. Read `docs/mental-model-map.md` when the user needs the big picture first.
+3. Read `examples/worked-example.md` when the user would benefit from an end-to-end example.
+4. Read `docs/review-checklist.md` when reviewing a migration, implementation, or design.
+5. Read `official-references.md` when the user wants citations or deeper study.
+6. Use the repo-local skill folders when the agent environment supports them.
 
 ## Primary local references
 
-- Skill entrypoint: `.github/skills/django-sqlalchemy-2-atlas/SKILL.md`
-- Antigravity-style skill entrypoint: `.agent/skills/django-sqlalchemy-2-atlas/SKILL.md`
-- Concept mappings: `.github/skills/django-sqlalchemy-2-atlas/references/concepts.md`
-- Rewrite patterns: `.github/skills/django-sqlalchemy-2-atlas/references/patterns.md`
-- Official links: `.github/skills/django-sqlalchemy-2-atlas/references/official-links.md`
-- Human reference pack: `official-references.md`
+- Decision guide: `docs/decision-guide.md`
+- Worked example: `examples/worked-example.md`
+- Mental-model diagram: `docs/mental-model-map.md`
+- Review checklist: `docs/review-checklist.md`
+- Official reference pack: `official-references.md`
+- Copilot skill entrypoint: `.github/skills/django-sqlalchemy-2-atlas/SKILL.md`
+- Antigravity skill entrypoint: `.agent/skills/django-sqlalchemy-2-atlas/SKILL.md`
 
 ## Output shape
 
-- Start with the target-side equivalent in one sentence.
+- Start with the target-side or corrected approach in one sentence.
 - Explain the mental shift in plain language.
-- Show a concise mapping, pattern, or checklist.
-- Call out 1-3 practical watchouts.
+- Use the worked example or checklist when it sharpens the answer.
+- Call out the biggest traps explicitly.
 - Add official links only when useful.
 
 ## Guardrails
 
-- Keep session scope explicit.
-- Prefer SQLAlchemy 2.0 `select()` style over legacy query APIs.
-- Choose loading strategies deliberately instead of depending on defaults.
-- Treat migrations as first-class operational code, not an afterthought.
-
-## Source preference
-
-1. Official docs
-2. Official organization repos
-3. Local reference files in this repository
+- Treating a SQLAlchemy session like a thin connection wrapper instead of a unit of work.
+- Trying to chain query calls as if they were Django querysets.
+- Ignoring loading strategy until N+1 problems show up in production.
+- Assuming autogeneration removes the need to review migrations carefully.

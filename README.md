@@ -1,36 +1,39 @@
 # Django ORM to SQLAlchemy 2.0 Atlas
 
-A migration atlas for backend engineers moving from Django ORM to SQLAlchemy 2.0 style. It covers models, querying, relationships, session lifecycle, eager loading, transactions, and migrations.
+A migration atlas for backend engineers moving from Django ORM to SQLAlchemy 2.0 style.
 
-The tricky part is not syntax. The tricky part is learning the unit-of-work model, explicit sessions, and query composition without assuming Django's defaults.
+The value is in learning sessions, unit-of-work boundaries, and explicit query execution instead of expecting Django-style defaults.
 
-## Best use
+## What makes this repo more useful now
 
-- rewriting Django data access into SQLAlchemy 2.0 style queries
-- teaching teams how sessions change transaction thinking
-- mapping relationship loading strategies and query composition
-- planning an Alembic migration workflow after leaving Django migrations
+- A stronger learning path for self-study and onboarding
+- A worked example that shows the migration or debugging move end to end
+- A mental-model diagram for fast orientation
+- A review checklist for code review or design review
+- Portable agent files for Codex, Copilot, Cursor, and Antigravity
 
-## Core topics
+## Learning path
 
-- models and metadata instead of `models.Model` inheritance expectations
-- explicit sessions and unit-of-work lifecycle
-- select-based query construction instead of queryset chains
-- relationships, eager loading, and transaction boundaries
-- Alembic migration flow and schema ownership
+- Start with SQLAlchemy 2.0 `select()` style and session basics.
+- Then learn how relationships and eager loading replace `select_related` and `prefetch_related` instincts.
+- Practice transactions and write paths with explicit session scope.
+- Finish with Alembic migration discipline and schema ownership.
 
-## Questions this pack should answer well
+## High-signal traps
 
-- What replaces a Django queryset chain in SQLAlchemy 2.0?
-- How should I think about sessions compared to Django's request lifecycle?
-- What is the SQLAlchemy equivalent of `select_related` or `prefetch_related`?
-- How do migrations work when Django is gone and Alembic takes over?
+- Treating a SQLAlchemy session like a thin connection wrapper instead of a unit of work.
+- Trying to chain query calls as if they were Django querysets.
+- Ignoring loading strategy until N+1 problems show up in production.
+- Assuming autogeneration removes the need to review migrations carefully.
 
-## When not to use this pack
+## Read this next
 
-- full Django replacement strategy outside the ORM layer
-- database administration or query planner internals
-- raw SQL-only shops that do not want ORM patterns at all
+- Main portable guide: `AGENTS.md`
+- Decision guide: `docs/decision-guide.md`
+- Worked example: `examples/worked-example.md`
+- Mental-model diagram: `docs/mental-model-map.md`
+- Review checklist: `docs/review-checklist.md`
+- Official references: `official-references.md`
 
 ## Agent formats
 
@@ -40,9 +43,3 @@ The tricky part is not syntax. The tricky part is learning the unit-of-work mode
 - Cursor rule: `.cursor/rules/django-sqlalchemy-2-atlas.mdc`
 - Antigravity-style rule: `.agent/rules/django-sqlalchemy-2-atlas.md`
 - Antigravity-style skill: `.agent/skills/django-sqlalchemy-2-atlas/`
-
-## Source policy
-
-- Prefer official framework and library docs first.
-- Prefer official GitHub org repos second.
-- Re-check official docs when framework behavior may have changed.
